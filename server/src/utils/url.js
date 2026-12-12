@@ -39,7 +39,8 @@ export function normalizeUrl(input) {
     throw new HttpError(400, 'URLs containing a username or password are not allowed');
   }
   const isIPv6 = url.hostname.startsWith('[');
-  if (!isIPv6 && !url.hostname.includes('.')) {
+  const hasValidHostnameLabels = url.hostname.split('.').every((label) => label.length > 0);
+  if (!isIPv6 && (!url.hostname.includes('.') || !hasValidHostnameLabels)) {
     throw new HttpError(400, 'Enter a public website address, such as example.com');
   }
 

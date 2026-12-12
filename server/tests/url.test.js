@@ -11,7 +11,7 @@ test('keeps an http URL and removes the #fragment', () => {
 });
 
 test('rejects invalid input', () => {
-  for (const bad of ['', '   ', 'ftp://example.com', 'localhost:3000', 'hello', 'http://u:p@example.com', 5]) {
+  for (const bad of ['', '   ', 'ftp://example.com', 'localhost:3000', 'hello', 'http://u:p@example.com', '.com', 5]) {
     assert.throws(() => normalizeUrl(bad), { status: 400 }, String(bad));
   }
 });

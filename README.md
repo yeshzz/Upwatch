@@ -88,10 +88,11 @@ API tests use a temporary in-memory MongoDB. The first run downloads it.
 
 ## AI development experience (Code0)
 
-<!-- Fill this in with work you actually did in Code0. 3 to 5 entries. -->
+| Understanding the check flow | Explained the path from monitor.js to checker.js and MongoDB | Compared it with performCheck in monitor.js | I can explain how a check is run and saved |
+
+| Fixing the ".com" bug | Updated the hostname check in url.js so empty parts are rejected | Ran npm test and tried ".com" in the app | ".com" is now rejected |
 
 | Task | How Code0 helped | What I verified myself | Outcome |
-|---|---|---|---|
-| | | | |
+
 
 Other AI assistance: the initial version of this project was generated with Claude.
