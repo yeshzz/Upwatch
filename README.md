@@ -101,5 +101,6 @@ AI development experience (Code0)
 | Understanding the check flow | Explained the path from monitor.js to checker.js and MongoDB | Compared it with performCheck in monitor.js | I can explain how a check is run and saved |
 | Fixing the ".com" bug | Updated the hostname check in url.js so empty parts are rejected | Ran npm test and tried ".com" in the app | ".com" is now rejected |
 | Code review | Found two limitations in siteController.js | Checked listSites and createSite in the code | Noted as future improvements |
+|I used Code0 in VS Code, with Copilot as the AI provider, to understand the code flow, work on a validation bug and review the backend. I checked its answers against the code and tested the app myself.
 
 Other AI assistance: the initial version and the dashboard upgrade were generated with Claude.
