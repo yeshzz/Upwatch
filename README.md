@@ -1,10 +1,16 @@
 UpWatch
 
-A small MERN application that monitors websites, shows whether they are up or down,
-and records every period of downtime.
+Know your website is down before your users tell you.**
 
-Problem: small teams often learn that a site is down only when a user complains.
+UpWatch is a MERN application that automatically checks your websites every minute. It shows which are up or down, how fast they respond, and records every outage.
 
+The problem
+
+Small teams often find out that a website is broken only when a user complains. By then, people have already been affected.
+
+The solution
+
+Add a website once and UpWatch keeps watching it. When something fails, it shows the reason and suggests what to check next.
 Features
 
 - Add and delete websites (`https://` is added if missing)
