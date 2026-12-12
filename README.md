@@ -1,0 +1,97 @@
+# UpWatch
+
+A small MERN application that monitors websites, shows whether they are up or down,
+and records every period of downtime.
+
+**Problem:** small teams often learn that a site is down only when a user complains.
+
+## Features
+
+- Add and delete websites (`https://` is added if missing)
+- Automatic check every 60 seconds, plus a **Check now** button
+- Up/down status, HTTP code and response time in milliseconds
+- Downtime incidents with start time, reason and duration
+- Last 20 checks per site (checks older than 7 days are deleted automatically)
+- Dashboard with summary cards, search and status filter
+- Health bar, uptime percentage and response-time graph (last 30 checks)
+- SSL certificate expiry warning (14 days or less)
+- Suggested fixes for common failures
+- Input validation, consistent API errors, and blocking of private/local addresses
+
+**"Up" means** the server replied within 10 seconds with a status code below 400.
+
+## Technologies
+
+MongoDB, Mongoose, Express 5, React 19, Vite, Node.js 22+, node:test, Supertest
+
+## Architecture
+
+```
+React (client) --/api--> Express routes --> controllers --> Mongoose models --> MongoDB
+                                                ^
+                 scheduler (monitor.js) --> checker.js --> monitored websites
+```
+
+```
+client/src/    App.jsx, api.js, components/
+server/src/    routes/ controllers/ models/ services/ middleware/ utils/
+server/tests/  URL validation, checker and API tests
+```
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | /api/health | Server health |
+| GET | /api/sites | List sites |
+| POST | /api/sites | Add a site: `{ "name", "url" }` |
+| DELETE | /api/sites/:id | Delete a site and its history |
+| POST | /api/sites/:id/check | Check immediately |
+| GET | /api/sites/:id/history | Recent checks and incidents |
+
+## Setup
+
+You need Node.js 22.12 or newer and MongoDB (local, or a free MongoDB Atlas cluster).
+
+```bash
+npm run install:all
+cp server/.env.example server/.env   # Windows: copy server\.env.example server\.env
+```
+
+Put your MongoDB connection string in `server/.env`, then:
+
+```bash
+npm run dev
+```
+
+Open http://localhost:5173
+
+## Tests
+
+```bash
+npm test
+```
+
+API tests use a temporary in-memory MongoDB. The first run downloads it.
+
+## Screenshots
+
+<!-- Add your own screenshots to docs/screenshots/ and link them here -->
+
+## Known limitations
+
+- No login: anyone who can reach the app can add or delete sites. Do not expose it publicly.
+- Private addresses are checked before each request, but DNS could change between the
+  check and the request (DNS rebinding).
+- Redirects are not followed; a 3xx reply counts as up.
+- Designed for one server instance and at most 50 sites.
+- No email or chat alerts.
+- The React frontend has no automated tests.
+
+## AI development experience (Code0)
+
+<!-- Fill this in with work you actually did in Code0. 3 to 5 entries. -->
+
+| Task | How Code0 helped | What I verified myself | Outcome |
+|---|---|---|---|
+| | | | |
+
+Other AI assistance: the initial version of this project was generated with Claude.
