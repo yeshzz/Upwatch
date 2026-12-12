@@ -92,6 +92,8 @@ API tests use a temporary in-memory MongoDB. The first run downloads it.
 
 | Fixing the ".com" bug | Updated the hostname check in url.js so empty parts are rejected | Ran npm test and tried ".com" in the app | ".com" is now rejected |
 
+| Code review | Found two limitations in siteController.js | Checked listSites and createSite in the code | Noted as future improvements |
+
 | Task | How Code0 helped | What I verified myself | Outcome |
 
 
