@@ -103,4 +103,4 @@ AI development experience (Code0)
 | Code review | Found two limitations in siteController.js | Checked listSites and createSite in the code | Noted as future improvements |
 |I used Code0 in VS Code, with Copilot as the AI provider, to understand the code flow, work on a validation bug and review the backend. I checked its answers against the code and tested the app myself.
 
-Other AI assistance: the initial version and the dashboard upgrade were generated with Claude.
+AI tools used: Code0 (tasks listed above) and Claude (initial code, dashboard upgrade and setup guidance).
