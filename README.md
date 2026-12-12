@@ -73,8 +73,8 @@ npm test
 API tests use a temporary in-memory MongoDB. The first run downloads it.
 
 ## Screenshots
+<img width="1671" height="962" alt="image" src="https://github.com/user-attachments/assets/d8199329-991e-42f5-af9f-fd62aaa61e10" />
 
-<!-- Add your own screenshots to docs/screenshots/ and link them here -->
 
 ## Known limitations
 
